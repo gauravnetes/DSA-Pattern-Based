@@ -1,6 +1,62 @@
 #include<bits/stdc++.h>
 using namespace std; 
 
+
+// Standard Template (More Intuitive) 
+class Solution {
+public:
+    int n; 
+    int lb(vector<int>& nums, int target) {
+        int l = 0; 
+        int r = n-1; 
+        int res = -1; 
+
+        while(l <= r) {
+            int mid = l + (r - l) / 2; 
+            if(nums[mid] == target) {
+                res = mid; 
+                r = mid - 1; 
+            } else if(nums[mid] >= target) {
+                r = mid - 1; 
+            } else {
+                l = mid + 1; 
+            }
+        }
+
+        return res; 
+    }
+
+    int ub(vector<int>& nums, int target) {
+        int l = 0;  
+        int r = n-1; 
+        int res = n; 
+        while(l <= r) {
+            int mid = l + (r - l) / 2; 
+            if(nums[mid] > target) {
+                res = mid; 
+                r = mid - 1; 
+            } else {
+                l = mid + 1; 
+            }
+        }
+        return res; 
+    }
+
+    vector<int> searchRange(vector<int>& nums, int target) {
+        n = nums.size(); 
+     
+        int startPos = lb(nums, target); 
+        int endPos = ub(nums, target); 
+
+        if(startPos == -1)
+            return {-1, -1}; 
+
+        return {startPos, endPos - 1};  
+    }
+};
+
+
+
 class Solution {
 public:
     int n; 
