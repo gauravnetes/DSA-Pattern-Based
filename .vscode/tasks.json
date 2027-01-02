@@ -4,7 +4,7 @@
         {
             "label": "C++: Compile and run with input.txt",
             "type": "shell",
-            "command": "g++ -std=gnu++17 -O2 -pipe -Wall -Wextra \"${file}\" -o \"%TEMP%\\cp-${fileBasenameNoExtension}.exe\" && \"%TEMP%\\cp-${fileBasenameNoExtension}.exe\" < \"${workspaceFolder}\\input.txt\" > \"${workspaceFolder}\\output.txt\"",
+            "command": "g++ -std=gnu++17 -O2 -pipe -Wall -Wextra \"${file}\" -o \"${workspaceFolder}\\cp.exe\" && \"${workspaceFolder}\\cp.exe\" < \"${workspaceFolder}\\input.txt\" > \"${workspaceFolder}\\output.txt\"",
             "options": {
                 "shell": {
                     "executable": "C:\\Windows\\System32\\cmd.exe",
